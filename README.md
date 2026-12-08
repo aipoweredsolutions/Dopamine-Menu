@@ -103,7 +103,7 @@ Everything you’ve saved with the heart button. From here you can choose an act
 
 ### Settings
 - **Categories**: rename, reorder or change the icon of any menu section, add your own, or delete one. You choose where its activities move. **Restore the original sections** brings back the seven originals and keeps your own sections.
-- Theme (light, dark or match your device), page tips and the welcome guide.
+- Theme (light, dark or match your device), five colour palettes (white, light pink, light purple, light sage and light teal), page tips and the welcome guide.
 - Backup and restore, sample data, and reset.
 
 ---
