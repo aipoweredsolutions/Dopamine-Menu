@@ -541,25 +541,83 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 
 @media (max-width:560px){.banner{flex-wrap:wrap}.banner p{flex:1 1 calc(100% - 40px)}.banner>.btn,.banner>.row-wrap{margin-left:32px}}
 
-/* Light card surfaces: colour stays in low-contrast backgrounds and borders;
-   all text continues to use the shared accessible text tokens. */
+/* ==========================================================================
+   Soft editorial colour system
+   Eight muted hues map to content. Colour lives in surfaces, borders, stripes,
+   icons, bars and chart series. Body text keeps the neutral text tokens.
+   ========================================================================== */
 :root{
-  --tint-sage:#F1F5EF; --tint-oat:#F8F3EB; --tint-mist:#EEF3F3; --tint-blush:#F8F0ED;
-  --tint-sage-border:#D6E0D4; --tint-oat-border:#E7DCCD; --tint-mist-border:#D4E1E1; --tint-blush-border:#E9D8D1;
+  --hue-sage-bg:#E5EDE3;--hue-sage-bd:#C9D8C5;--hue-sage-ink:#3D5437;--hue-sage-solid:#658A5B;
+  --hue-terracotta-bg:#F5E4DD;--hue-terracotta-bd:#EAC7B8;--hue-terracotta-ink:#793F27;--hue-terracotta-solid:#C16339;
+  --hue-indigo-bg:#E2E5F4;--hue-indigo-bd:#C3C9E8;--hue-indigo-ink:#3B4898;--hue-indigo-solid:#6878C5;
+  --hue-teal-bg:#DBEDEC;--hue-teal-bd:#B3DAD6;--hue-teal-ink:#26534D;--hue-teal-solid:#3E8B82;
+  --hue-rose-bg:#F5E5E9;--hue-rose-bd:#EBC8D2;--hue-rose-ink:#843048;--hue-rose-solid:#C3607B;
+  --hue-amber-bg:#F7EDD9;--hue-amber-bd:#EFD9AF;--hue-amber-ink:#654C12;--hue-amber-solid:#A47920;
+  --hue-lavender-bg:#EBE6F5;--hue-lavender-bd:#D5CAEA;--hue-lavender-ink:#5B3E98;--hue-lavender-solid:#896DC3;
+  --hue-sky-bg:#E1EDF6;--hue-sky-bd:#C0D8EC;--hue-sky-ink:#255377;--hue-sky-solid:#3A85C6;
 }
 [data-theme="dark"]{
-  --tint-sage:#283027; --tint-oat:#302B24; --tint-mist:#252F2F; --tint-blush:#332925;
-  --tint-sage-border:#465344; --tint-oat-border:#514737; --tint-mist-border:#405150; --tint-blush-border:#553F37;
+  --hue-sage-bg:#353E30;--hue-sage-bd:#485741;--hue-sage-ink:#C3D3BC;--hue-sage-solid:#7FA374;
+  --hue-terracotta-bg:#45362A;--hue-terracotta-bd:#674735;--hue-terracotta-ink:#E8C2B7;--hue-terracotta-solid:#CC7A57;
+  --hue-indigo-bg:#323741;--hue-indigo-bd:#414963;--hue-indigo-ink:#C0C8E9;--hue-indigo-solid:#7D8DCE;
+  --hue-teal-bg:#2B3F38;--hue-teal-bd:#335952;--hue-teal-ink:#A7D7D3;--hue-teal-solid:#4AA79E;
+  --hue-rose-bg:#453636;--hue-rose-bd:#68484D;--hue-rose-ink:#EAC2CA;--hue-rose-solid:#CF7C93;
+  --hue-amber-bg:#473E26;--hue-amber-bd:#6C582D;--hue-amber-ink:#EFD0A4;--hue-amber-solid:#D9A441;
+  --hue-lavender-bg:#3B3842;--hue-lavender-bd:#534A64;--hue-lavender-ink:#D6C8EA;--hue-lavender-solid:#9B82CC;
+  --hue-sky-bg:#313E43;--hue-sky-bd:#3F5767;--hue-sky-ink:#BAD5E9;--hue-sky-solid:#6AA3D2;
 }
-.card[data-tone="sage"],.tone-sage{background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.card[data-tone="oat"],.tone-oat{background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.card[data-tone="mist"],.tone-mist{background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.card[data-tone="blush"],.tone-blush{background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.metric:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.metric:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.metric:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.metric:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.metric:hover{filter:brightness(.985)}
+[data-hue="sage"]{--h-bg:var(--hue-sage-bg);--h-bd:var(--hue-sage-bd);--h-ink:var(--hue-sage-ink);--h-solid:var(--hue-sage-solid)}
+[data-hue="terracotta"]{--h-bg:var(--hue-terracotta-bg);--h-bd:var(--hue-terracotta-bd);--h-ink:var(--hue-terracotta-ink);--h-solid:var(--hue-terracotta-solid)}
+[data-hue="indigo"]{--h-bg:var(--hue-indigo-bg);--h-bd:var(--hue-indigo-bd);--h-ink:var(--hue-indigo-ink);--h-solid:var(--hue-indigo-solid)}
+[data-hue="teal"]{--h-bg:var(--hue-teal-bg);--h-bd:var(--hue-teal-bd);--h-ink:var(--hue-teal-ink);--h-solid:var(--hue-teal-solid)}
+[data-hue="rose"]{--h-bg:var(--hue-rose-bg);--h-bd:var(--hue-rose-bd);--h-ink:var(--hue-rose-ink);--h-solid:var(--hue-rose-solid)}
+[data-hue="amber"]{--h-bg:var(--hue-amber-bg);--h-bd:var(--hue-amber-bd);--h-ink:var(--hue-amber-ink);--h-solid:var(--hue-amber-solid)}
+[data-hue="lavender"]{--h-bg:var(--hue-lavender-bg);--h-bd:var(--hue-lavender-bd);--h-ink:var(--hue-lavender-ink);--h-solid:var(--hue-lavender-solid)}
+[data-hue="sky"]{--h-bg:var(--hue-sky-bg);--h-bd:var(--hue-sky-bd);--h-ink:var(--hue-sky-ink);--h-solid:var(--hue-sky-solid)}
+.nav>li:nth-child(8n+1),.tabbar>a:nth-child(8n+1){--h-bg:var(--hue-sage-bg);--h-bd:var(--hue-sage-bd);--h-ink:var(--hue-sage-ink);--h-solid:var(--hue-sage-solid)}
+.nav>li:nth-child(8n+2),.tabbar>a:nth-child(8n+2){--h-bg:var(--hue-indigo-bg);--h-bd:var(--hue-indigo-bd);--h-ink:var(--hue-indigo-ink);--h-solid:var(--hue-indigo-solid)}
+.nav>li:nth-child(8n+3),.tabbar>a:nth-child(8n+3){--h-bg:var(--hue-amber-bg);--h-bd:var(--hue-amber-bd);--h-ink:var(--hue-amber-ink);--h-solid:var(--hue-amber-solid)}
+.nav>li:nth-child(8n+4),.tabbar>a:nth-child(8n+4){--h-bg:var(--hue-teal-bg);--h-bd:var(--hue-teal-bd);--h-ink:var(--hue-teal-ink);--h-solid:var(--hue-teal-solid)}
+.nav>li:nth-child(8n+5),.tabbar>a:nth-child(8n+5){--h-bg:var(--hue-rose-bg);--h-bd:var(--hue-rose-bd);--h-ink:var(--hue-rose-ink);--h-solid:var(--hue-rose-solid)}
+.nav>li:nth-child(8n+6),.tabbar>a:nth-child(8n+6){--h-bg:var(--hue-lavender-bg);--h-bd:var(--hue-lavender-bd);--h-ink:var(--hue-lavender-ink);--h-solid:var(--hue-lavender-solid)}
+.nav>li:nth-child(8n+7),.tabbar>a:nth-child(8n+7){--h-bg:var(--hue-terracotta-bg);--h-bd:var(--hue-terracotta-bd);--h-ink:var(--hue-terracotta-ink);--h-solid:var(--hue-terracotta-solid)}
+.nav>li:nth-child(8n+8),.tabbar>a:nth-child(8n+8){--h-bg:var(--hue-sky-bg);--h-bd:var(--hue-sky-bd);--h-ink:var(--hue-sky-ink);--h-solid:var(--hue-sky-solid)}
+
+/* Tiles take their hue surface, border and a 3px top stripe. */
+.card[data-hue],.metric[data-hue],.stat[data-hue],.idea[data-hue],.menu-section[data-hue],.act-card[data-hue],.habit-card[data-hue],.proj-card[data-hue],.result-hero[data-hue],.hobby[data-hue],.book[data-hue],.entry[data-hue],.suggestion[data-hue],.today-stats>[data-hue],.proj-stats>[data-hue],.habit-stats>[data-hue],.overview>[data-hue]{
+  background:var(--h-bg);border-color:var(--h-bd);box-shadow:inset 0 3px 0 var(--h-solid),var(--shadow)}
+.card-flat[data-hue],.stat[data-hue],.today-stats>[data-hue],.proj-stats>[data-hue],.habit-stats>[data-hue],.overview>[data-hue]{box-shadow:inset 0 3px 0 var(--h-solid)}
+.menu-section[data-hue] .menu-section-head,.act-card[data-hue] .band{background:color-mix(in srgb,var(--h-bd) 45%,var(--h-bg))}
+.metric[data-hue]:hover{filter:brightness(.98)}
+/* Light theme: tints are darker than white, so small secondary text and status colours step down slightly. */
+[data-theme="light"] [data-hue]{--text-2:#5A5C54;--warning:#76551A;--accent-strong:#4F5A4D}
+[data-theme="dark"] [data-hue]{--error:#EBA095}
+/* Icon badges */
+:is(.cat-badge,.activity-icon,.empty-icon,.ms-mark)[data-hue],[data-hue] :is(.cat-badge,.activity-icon,.empty-icon):not(.alt){background:var(--h-bd);color:var(--h-ink)}
+[data-hue] .ms-mark,.ms-mark[data-hue]{border-color:var(--h-solid);color:var(--h-ink)}
+[data-hue] .metric-top .ic,[data-hue] .card-head h2 .ic,[data-hue] .card-head h3 .ic{color:var(--h-ink)}
+/* Progress, rings, legends, sparklines */
+[data-hue] .bar{background:color-mix(in srgb,var(--h-bd) 55%,var(--surface));border-color:var(--h-bd)}
+[data-hue] .bar:not(.done):not(.taupe)>span{background:var(--h-solid)}
+[data-hue] .ring .ring-bg,[data-hue] .big-ring .bg{stroke:var(--h-bd)}
+[data-hue] .ring .ring-fg,[data-hue] .big-ring .fg{stroke:var(--h-solid)}
+[data-hue] .legend .sw:not(.taupe):not(.line){background:var(--h-solid)}
+/* Pills and tags (status pills keep their meaning) */
+[data-hue] :is(.pill,.tag):not(.pill-success):not(.pill-warn):not(.pill-error):not(.pill-accent){background:var(--h-bd);color:var(--h-ink);border-color:transparent}
+/* Category chips */
+.chip[data-hue]{background:var(--h-bg);border-color:var(--h-bd)}
+.chip[data-hue] .ic{color:var(--h-ink)}
+.chip[data-hue]:hover{border-color:var(--h-solid)}
+.chip[data-hue][aria-pressed="true"]{background:var(--h-ink);border-color:var(--h-ink);color:var(--on-accent)}
+.chip[data-hue][aria-pressed="true"] .ic{color:inherit}
+/* Navigation */
+.nav>li>a .ic{color:var(--h-solid)}
+.nav>li>a:hover{background:var(--h-bg)}
+.nav>li>a[aria-current="page"]{background:var(--h-bg);border-color:var(--h-bd);box-shadow:inset 3px 0 0 var(--h-solid)}
+.nav>li>a[aria-current="page"] .ic{color:var(--h-ink)}
+.tabbar>a .ic{color:var(--h-solid)}
+.tabbar>a[aria-current="page"]{color:var(--h-ink)}
+.tabbar>a[aria-current="page"] .ic{color:var(--h-ink)}
 
 /* ==========================================================================
    Dopamine Menu
@@ -684,20 +742,12 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 .seg-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
 .seg-3 button{padding:0 6px}
 
-/* Personal menu: category surfaces create a welcoming catalogue without using saturated colour. */
-.menu-section:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.menu-section:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.menu-section:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.menu-section:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.menu-section:nth-child(4n+1) .menu-section-head{background:color-mix(in srgb,var(--tint-sage) 78%,var(--surface))}
-.menu-section:nth-child(4n+2) .menu-section-head{background:color-mix(in srgb,var(--tint-oat) 78%,var(--surface))}
-.menu-section:nth-child(4n+3) .menu-section-head{background:color-mix(in srgb,var(--tint-mist) 78%,var(--surface))}
-.menu-section:nth-child(4n) .menu-section-head{background:color-mix(in srgb,var(--tint-blush) 78%,var(--surface))}
-.idea-grid .idea:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.idea-grid .idea:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.idea-grid .idea:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.idea-grid .idea:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.result-hero{background:var(--tint-sage);border-color:var(--tint-sage-border)}
+/* Hue accents for the menu */
+.menu-section[data-hue]{box-shadow:var(--shadow)}
+.menu-section[data-hue] .menu-section-head{box-shadow:inset 0 3px 0 var(--h-solid)}
+.menu-jump a[data-hue]{background:var(--h-bg);border-color:var(--h-bd)}
+.menu-jump a[data-hue] .ic{color:var(--h-ink)}
+.menu-jump a[data-hue]:hover{border-color:var(--h-solid)}
 </style>
 </head>
 <body>
@@ -1103,6 +1153,8 @@ const sortedCategories = () => S.categories.slice().sort((a, b) => (a.order ?? 0
 const findCategory = id => S.categories.find(c => c.id === id) || null;
 const catName = id => { const c = findCategory(id); return c ? c.name : 'Uncategorised'; };
 const catIcon = id => { const c = findCategory(id); return c ? c.icon : 'sparkles'; };
+const CAT_HUE = { quick: 'amber', short: 'teal', longer: 'indigo', social: 'rose', outdoor: 'sage', creative: 'terracotta', rest: 'lavender' };
+const hueOf = id => hueOfKey(id, CAT_HUE);
 const findActivity = id => S.activities.find(a => a.id === id) || null;
 const findEntry = id => S.history.find(h => h.id === id) || null;
 function fmtMin(min) {
@@ -1342,17 +1394,18 @@ function drawCharts(root = document) {
   $$('.chart[data-chart]', root).forEach(el => {
     const spec = CHARTS.get(el.dataset.chart); if (!spec) return;
     const w = Math.max(240, Math.floor(el.clientWidth));
-    el.innerHTML = buildChartSvg(spec, w) + '<div class="chart-tip" aria-hidden="true"></div>';
-    bindChartTip(el, spec);
+    const hue = getComputedStyle(el).getPropertyValue('--h-solid').trim();
+    el.innerHTML = buildChartSvg(spec, w, hue) + '<div class="chart-tip" aria-hidden="true"></div>';
+    bindChartTip(el, spec, hue);
   });
 }
-function buildChartSvg(spec, W) {
+function buildChartSvg(spec, W, hue = '') {
   const H = spec.height || 220;
   const kind = spec.kind || 'num';
   const P = { l: 44, r: 10, t: 10, b: 26 };
   const iw = W - P.l - P.r, ih = H - P.t - P.b;
   const n = spec.labels.length;
-  const colors = { accent: cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2'), strong: cssVar('--accent-strong') };
+  const colors = { accent: hue || cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2'), strong: cssVar('--accent-strong') };
   let max = 0;
   for (let i = 0; i < n; i++) {
     if (spec.stacked) { const s = spec.series.reduce((a, se) => a + (se.values[i] || 0), 0); max = Math.max(max, s); }
@@ -1419,9 +1472,9 @@ function roundedTopRect(x, y, w, h, r) {
   if (r <= 0) return `M${x} ${y}h${w}v${h}h${-w}Z`;
   return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`;
 }
-function bindChartTip(el, spec) {
+function bindChartTip(el, spec, hue = '') {
   const tip = el.querySelector('.chart-tip');
-  const colors = { accent: cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2') };
+  const colors = { accent: hue || cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2') };
   el.querySelectorAll('.hit').forEach(r => {
     const show = () => {
       el.querySelectorAll('.hit.active').forEach(a => a.classList.remove('active'));
@@ -1448,7 +1501,7 @@ function sparkline(values, kind = 'dur') {
   let d = '', pen = false;
   values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i)} ${Y(v)} `; pen = true; });
   const last = pts[pts.length - 1];
-  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="1.8" fill="var(--accent-strong)"/></svg>`;
+  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--h-solid,var(--accent))" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="1.8" fill="var(--h-ink,var(--accent-strong))"/></svg>`;
 }
 function ring(pct, label, sub) {
   const r = 42, c = 2 * Math.PI * r;
@@ -1456,6 +1509,27 @@ function ring(pct, label, sub) {
 }
 let resizeTimer = null;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawCharts(), 150); });
+
+
+/* ==========================================================================
+   Hue system: maps content to one of eight muted hues (see CSS data-hue).
+   ========================================================================== */
+const HUES = ['sage', 'indigo', 'amber', 'teal', 'rose', 'lavender', 'terracotta', 'sky'];
+function hueOfKey(key, map) {
+  if (map) { if (map[key]) return map[key]; for (const k in map) if (k.endsWith('-') && String(key).startsWith(k)) return map[k]; }
+  let h = 0; const s = String(key || '');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return HUES[h % HUES.length];
+}
+const HUE_GROUPS = ['.stats>.stat', '.metrics>.metric', '.today-stats>*', '.proj-stats>div', '.habit-stats>div', '.overview>div', '.suggestions>.suggestion'];
+function applyHues(root, map) {
+  root.querySelectorAll('.card[aria-labelledby]:not(form):not([data-hue])').forEach(el => {
+    el.dataset.hue = hueOfKey(el.getAttribute('aria-labelledby'), map);
+  });
+  HUE_GROUPS.forEach(sel => {
+    root.querySelectorAll(sel).forEach((el, i) => { if (!el.dataset.hue) el.dataset.hue = HUES[i % HUES.length]; });
+  });
+}
 
 </script>
 <script>
@@ -1499,6 +1573,7 @@ function renderChrome() {
 function currentRoute() { const h = location.hash.replace(/^#\/?/, ''); const [view, ...params] = h.split('/').map(decodeURIComponent); return { view: VIEWS[view] ? view : 'menu', params }; }
 function focusKey(el) { if (!el || el === document.body) return null; if (el.id) return '#' + el.id; if (el.dataset && el.dataset.action) return [el.dataset.action, el.dataset.id || '', el.dataset.k || '', el.dataset.v || ''].join('|'); return null; }
 function findByKey(key, root) { if (!key) return null; if (key.startsWith('#')) return document.getElementById(key.slice(1)); return $$('[data-action]', root).find(e => focusKey(e) === key) || null; }
+const HUE_CARDS = { 'alts-h': 'sky', 'ins-f': 'sage', 'ins-t': 'teal', 'ins-c': 'indigo', 'ins-d': 'amber', 'ins-cat': 'terracotta', 'ins-m': 'rose', 'set-cat': 'lavender' };
 function render({ focusTitle = false } = {}) {
   const r = currentRoute(); const main = $('#main');
   const ae = document.activeElement; const key = ae && main.contains(ae) ? focusKey(ae) : null;
@@ -1507,6 +1582,7 @@ function render({ focusTitle = false } = {}) {
   try { html = VIEWS[r.view].render(r.params); }
   catch (e) { console.error(e); html = emptyState({ iconName: 'alert', title: 'Something went wrong showing this page', text: esc(e.message) + '. Your data has not been changed. Try another page or reload.' }); }
   main.innerHTML = html;
+  applyHues(main, HUE_CARDS);
   $$('[data-nav]').forEach(a => { if (a.dataset.nav === r.view || (a.dataset.nav === 'more' && !TABBAR[r.view])) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const navItem = NAV.find(n => n.id === r.view);
   document.title = `${navItem ? navItem.label : 'My Menu'} · Dopamine Menu`;
@@ -1543,10 +1619,10 @@ VIEWS.menu = {
     if (!S.activities.length) return html + `<section class="card">${emptyState({ iconName: 'menu', title: 'Your menu is empty', text: 'Start with the starter menu of 25 everyday activities, or browse Discover and add the ones that suit you.', actions: `<button type="button" class="btn btn-primary" data-action="add-starters">${icon('plus')}Add the starter menu</button><a class="btn btn-secondary" href="#/discover">Browse Discover</a>` })}</section>`;
     html += pageTip('menu', 'Select any activity to see its details, log it as done or save it as a favourite. Each activity sits in one section of your menu. You can rename or reorder sections in Settings, under Categories.');
     const cats = sortedCategories();
-    html += `<nav class="menu-jump" aria-label="Menu sections">${cats.map(c => `<a href="#/menu" data-action="jump" data-id="${c.id}">${icon(c.icon)}${esc(c.name)} <span class="n">${S.activities.filter(a => a.category === c.id).length}</span></a>`).join('')}</nav>`;
+    html += `<nav class="menu-jump" aria-label="Menu sections">${cats.map(c => `<a href="#/menu" data-action="jump" data-id="${c.id}" data-hue="${hueOf(c.id)}">${icon(c.icon)}${esc(c.name)} <span class="n">${S.activities.filter(a => a.category === c.id).length}</span></a>`).join('')}</nav>`;
     html += `<div class="menu-sections">${cats.map(c => {
       const items = S.activities.filter(a => a.category === c.id).sort((a, b) => a.durationMin - b.durationMin || a.name.localeCompare(b.name));
-      return `<section class="card menu-section" id="sec-${c.id}" aria-labelledby="sh-${c.id}"><div class="menu-section-head"><span class="cat-badge">${icon(c.icon)}</span><div><h2 id="sh-${c.id}">${esc(c.name)}</h2>${c.blurb ? `<p>${esc(c.blurb)}</p>` : ''}</div><span class="count">${plural(items.length, 'item')}</span></div>
+      return `<section class="card menu-section" data-hue="${hueOf(c.id)}" id="sec-${c.id}" aria-labelledby="sh-${c.id}"><div class="menu-section-head"><span class="cat-badge">${icon(c.icon)}</span><div><h2 id="sh-${c.id}">${esc(c.name)}</h2>${c.blurb ? `<p>${esc(c.blurb)}</p>` : ''}</div><span class="count">${plural(items.length, 'item')}</span></div>
         ${items.length ? `<ul class="menu-items">${items.map(a => `<li><button type="button" class="menu-item" data-action="open-activity" data-id="${a.id}" aria-label="${esc(a.name)}, ${esc(fmtMin(a.durationMin))}${a.favourite ? ', favourite' : ''}. Show details."><span class="menu-line"><span class="nm">${esc(a.name)}</span>${a.favourite ? `<span class="fav" aria-hidden="true">${icon('heart')}</span>` : ''}${sampleBadge(a)}<span class="dots" aria-hidden="true"></span><span class="dur">${esc(fmtMin(a.durationMin))}</span></span>${a.description ? `<span class="menu-desc" style="display:block">${esc(a.description)}</span>` : ''}</button></li>`).join('')}</ul>`
           : `<p class="menu-empty">Nothing here yet. <a href="#/discover" data-action="discover-cat" data-id="${c.id}">Find ideas in Discover</a> or <button type="button" class="btn btn-ghost btn-sm" style="min-height:26px;padding:0 4px" data-action="new-activity" data-k="${c.id}">add your own</button>.</p>`}</section>`;
     }).join('')}</div>`;
@@ -1559,7 +1635,7 @@ VIEWS.menu = {
    ========================================================================== */
 function activityRow(a) {
   const st = activityStats(a.id); const name = esc(a.name);
-  return `<div class="act-row"><span class="cat-badge sm">${icon(catIcon(a.category))}</span>
+  return `<div class="act-row"><span class="cat-badge sm" data-hue="${hueOf(a.category)}">${icon(catIcon(a.category))}</span>
     <div style="min-width:0"><p class="nm"><button type="button" class="btn btn-ghost btn-sm" style="padding:0;min-height:0;font-size:15px;color:var(--text);font-weight:500" data-action="open-activity" data-id="${a.id}">${name}</button>${sampleBadge(a)}</p>
       <p class="sub">${esc(catName(a.category))}${a.description ? ' · ' + esc(a.description) : ''}</p>
       <div class="tags">${tagsFor(a)}${st.count ? `<span class="tag">Done ${st.count}×</span>` : ''}</div></div>
@@ -1604,21 +1680,21 @@ VIEWS.discover = {
     const q = UI.discSearch.trim().toLowerCase();
     let list = (UI.discShowHidden ? hidden : all.filter(d => !S.discover.hidden.includes(d.id))).filter(d => (UI.discCategory === 'all' || d.category === UI.discCategory) && (!q || d.name.toLowerCase().includes(q) || (d.description || '').toLowerCase().includes(q)));
     const cats = sortedCategories();
-    html += `<div class="chip-row" role="group" aria-label="Category" style="margin-bottom:14px"><button type="button" class="chip" data-action="disc-cat" data-v="all" aria-pressed="${UI.discCategory === 'all'}">All</button>${cats.map(c => `<button type="button" class="chip" data-action="disc-cat" data-v="${c.id}" aria-pressed="${UI.discCategory === c.id}">${icon(c.icon)}${esc(c.name)}</button>`).join('')}</div>`;
+    html += `<div class="chip-row" role="group" aria-label="Category" style="margin-bottom:14px"><button type="button" class="chip" data-action="disc-cat" data-v="all" aria-pressed="${UI.discCategory === 'all'}">All</button>${cats.map(c => `<button type="button" class="chip" data-hue="${hueOf(c.id)}" data-action="disc-cat" data-v="${c.id}" aria-pressed="${UI.discCategory === c.id}">${icon(c.icon)}${esc(c.name)}</button>`).join('')}</div>`;
     html += `<div class="filters"><div class="search"><label class="sr-only" for="disc-search">Search ideas</label>${icon('search')}<input class="input" id="disc-search" type="search" placeholder="Search ideas" value="${esc(UI.discSearch)}" data-input="disc-search"></div>${hidden.length ? `<button type="button" class="btn btn-ghost btn-sm" data-action="disc-hidden" aria-pressed="${UI.discShowHidden}">${UI.discShowHidden ? 'Back to ideas' : `Show hidden (${hidden.length})`}</button>` : ''}</div>`;
     html += `<p class="count-line" aria-live="polite">${UI.discShowHidden ? `${plural(list.length, 'hidden idea')}` : `${plural(list.length, 'idea')} · ${list.filter(d => inLibrary(d.id)).length} already on your menu`}</p>`;
     if (!list.length) return html + `<section class="card">${emptyState({ iconName: 'discover', title: UI.discShowHidden ? 'No hidden ideas' : 'No ideas here', text: q ? 'Try a different search.' : 'Add your own idea to this category.', compact: true })}</section>`;
     const groups = UI.discCategory === 'all' ? cats.map(c => ({ c, items: list.filter(d => d.category === c.id) })).filter(g => g.items.length) : [{ c: findCategory(UI.discCategory), items: list }];
     const orphans = list.filter(d => !findCategory(d.category));
     if (orphans.length && UI.discCategory === 'all') groups.push({ c: { id: 'none', name: 'Other ideas', icon: 'sparkles' }, items: orphans });
-    html += groups.map(g => `<section class="section" aria-labelledby="dg-${g.c.id}" style="margin-top:24px"><div class="section-head"><div class="row"><span class="cat-badge sm">${icon(g.c.icon)}</span><h2 id="dg-${g.c.id}">${esc(g.c.name)}</h2></div><p>${plural(g.items.length, 'idea')}</p></div><div class="idea-grid">${g.items.map(ideaCard).join('')}</div></section>`).join('');
+    html += groups.map(g => `<section class="section" aria-labelledby="dg-${g.c.id}" style="margin-top:24px"><div class="section-head"><div class="row"><span class="cat-badge sm" data-hue="${hueOf(g.c.id)}">${icon(g.c.icon)}</span><h2 id="dg-${g.c.id}">${esc(g.c.name)}</h2></div><p>${plural(g.items.length, 'idea')}</p></div><div class="idea-grid">${g.items.map(ideaCard).join('')}</div></section>`).join('');
     return html;
   }
 };
 function ideaCard(d) {
   const added = inLibrary(d.id); const hidden = S.discover.hidden.includes(d.id); const name = esc(d.name);
   const edited = !!S.discover.edits[d.id] || String(d.id).startsWith('c');
-  return `<article class="card idea ${added ? 'added' : ''}" aria-labelledby="i-${d.id}"><h3 id="i-${d.id}">${name}</h3>${d.description ? `<p class="d">${esc(d.description)}</p>` : '<p class="d"></p>'}
+  return `<article class="card idea ${added ? 'added' : ''}" data-hue="${hueOf(d.category)}" aria-labelledby="i-${d.id}"><h3 id="i-${d.id}">${name}</h3>${d.description ? `<p class="d">${esc(d.description)}</p>` : '<p class="d"></p>'}
     <div class="tags">${tagsFor(d)}${edited ? '<span class="tag">Edited</span>' : ''}</div>
     <div class="idea-actions">${hidden ? `<button type="button" class="btn btn-secondary btn-sm" data-action="unhide-idea" data-id="${d.id}">Show again</button>` : added ? `<span class="pill pill-success">${icon('check')}On your menu</span>` : `<button type="button" class="btn btn-primary btn-sm" data-action="add-idea" data-id="${d.id}" aria-label="Add ${name} to your menu">${icon('plus')}Add to menu</button><button type="button" class="btn btn-ghost btn-sm" data-action="customise-idea" data-id="${d.id}" aria-label="Adjust ${name} before adding">Adjust and add</button>`}
       <span class="spacer"></span><button type="button" class="icon-btn" data-action="edit-idea" data-id="${d.id}" aria-label="Edit idea ${name}" title="Edit this idea">${icon('edit')}</button>${hidden ? '' : `<button type="button" class="icon-btn" data-action="hide-idea" data-id="${d.id}" aria-label="Hide idea ${name}" title="Hide this idea">${icon('eyeOff')}</button>`}</div></article>`;
@@ -1633,7 +1709,7 @@ VIEWS.favourites = {
     let html = pageHeader({ eyebrow: 'Favourites', title: 'Favourites', lede: 'The activities you return to. Save any activity or picker suggestion here with the heart button.', actions: favs.length ? `<button type="button" class="btn btn-primary" data-action="random-fav">${icon('shuffle')}Surprise me from favourites</button>` : '' });
     html += pendingBanner();
     if (!favs.length) return html + `<section class="card">${emptyState({ iconName: 'heart', title: 'No favourites yet', text: 'Tap the heart on an activity or a picker suggestion to keep it here.', actions: `<a class="btn btn-primary" href="#/picker">${icon('picker')}Open the picker</a><a class="btn btn-secondary" href="#/menu">Browse my menu</a>` })}</section>`;
-    html += `<div class="fav-grid">${favs.map(a => { const st = activityStats(a.id); const name = esc(a.name); return `<article class="card item" aria-labelledby="f-${a.id}"><div class="item-head"><span class="cat-badge sm">${icon(catIcon(a.category))}</span><div class="grow"><h3 id="f-${a.id}">${name} ${sampleBadge(a)}</h3><p>${esc(catName(a.category))}</p></div><button type="button" class="icon-btn fav-btn" data-action="toggle-fav" data-id="${a.id}" aria-pressed="true" aria-label="Remove ${name} from favourites">${icon('heart')}</button></div>
+    html += `<div class="fav-grid">${favs.map(a => { const st = activityStats(a.id); const name = esc(a.name); return `<article class="card item" data-hue="${hueOf(a.category)}" aria-labelledby="f-${a.id}"><div class="item-head"><span class="cat-badge sm">${icon(catIcon(a.category))}</span><div class="grow"><h3 id="f-${a.id}">${name} ${sampleBadge(a)}</h3><p>${esc(catName(a.category))}</p></div><button type="button" class="icon-btn fav-btn" data-action="toggle-fav" data-id="${a.id}" aria-pressed="true" aria-label="Remove ${name} from favourites">${icon('heart')}</button></div>
       ${a.description ? `<p class="muted" style="font-size:14px">${esc(a.description)}</p>` : ''}<div class="tags">${tagsFor(a, { compact: true })}</div>
       <p class="caption">${st.count ? `Done ${plural(st.count, 'time')} · last ${esc(relDayLc(st.last))}` : 'Not logged yet'}</p>
       <div class="card-foot" style="margin-top:0"><button type="button" class="btn btn-primary btn-sm" data-action="choose" data-id="${a.id}">${icon('play')}Do this now</button><button type="button" class="btn btn-ghost btn-sm" data-action="log-activity" data-id="${a.id}">${icon('check')}Log as done</button></div></article>`; }).join('')}</div>`;
@@ -1682,7 +1758,7 @@ function pickerResults() {
   const st = activityStats(a.id);
   const reasons = top.reasons.length ? top.reasons : ['Fits what you chose'];
   return `${R.relaxed.length ? `<p class="relaxed-note">Nothing matched every choice, so the ${esc(R.relaxed.join(' and '))} ${R.relaxed.length > 1 ? 'were' : 'was'} loosened a little.</p>` : ''}
-    <article class="card result-hero ${UI.pickFresh ? 'fresh' : ''}" aria-labelledby="hero-name">
+    <article class="card result-hero ${UI.pickFresh ? 'fresh' : ''}" data-hue="${hueOf(a.category)}" aria-labelledby="hero-name">
       <p class="eyebrow"><span class="cat-badge sm">${icon(catIcon(a.category))}</span>${esc(catName(a.category))} · ${R.mode === 'random' ? 'Picked at random' : i === 0 ? 'Best match' : `Suggestion ${i + 1} of ${live.length}`}</p>
       <h2 id="hero-name">${esc(a.name)} ${sampleBadge(a)}</h2>${a.description ? `<p class="desc">${esc(a.description)}</p>` : ''}
       <div class="tags" style="margin-top:12px">${tagsFor(a)}</div>
@@ -1722,7 +1798,7 @@ function moodText(h) {
 }
 function entryRow(h) {
   const name = esc(entryName(h));
-  return `<div class="entry"><span class="cat-badge sm">${icon(catIcon(entryCategory(h)))}</span><div style="min-width:0"><p class="nm">${name} ${sampleBadge(h)}</p><p class="sub">${esc(fmtMin(h.durationMin))} · ${esc(catName(entryCategory(h)))}</p>${moodText(h)}${h.notes ? `<p class="notes">${esc(h.notes)}</p>` : ''}</div>
+  return `<div class="entry"><span class="cat-badge sm" data-hue="${hueOf(entryCategory(h))}">${icon(catIcon(entryCategory(h)))}</span><div style="min-width:0"><p class="nm">${name} ${sampleBadge(h)}</p><p class="sub">${esc(fmtMin(h.durationMin))} · ${esc(catName(entryCategory(h)))}</p>${moodText(h)}${h.notes ? `<p class="notes">${esc(h.notes)}</p>` : ''}</div>
     <div class="row-actions"><button type="button" class="icon-btn" data-action="edit-entry" data-id="${h.id}" aria-label="Edit entry: ${name}, ${esc(fmtMed(h.date))}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-entry" data-id="${h.id}" aria-label="Delete entry: ${name}, ${esc(fmtMed(h.date))}">${icon('trash')}</button></div></div>`;
 }
 VIEWS.history = {
@@ -1809,7 +1885,7 @@ VIEWS.settings = {
     const theme = (v, label, sw) => `<div><input type="radio" name="theme" id="theme-${v}" value="${v}" ${st.theme === v ? 'checked' : ''} data-change="theme"><label for="theme-${v}"><span class="theme-swatch" aria-hidden="true">${sw}</span>${label}</label></div>`;
     html += `<div class="card">
       <section class="settings-grid" aria-labelledby="set-cat"><div><h2 id="set-cat">Categories</h2><p class="desc">The sections of your menu. Rename them, change their order or icon, or add your own.</p></div>
-        <div><div>${cats.map((c, i) => { const n = S.activities.filter(a => a.category === c.id).length; return `<div class="cat-row"><span class="cat-badge sm">${icon(c.icon)}</span><div class="grow"><p class="nm">${esc(c.name)}</p><p class="sub">${plural(n, 'activity', 'activities')}${c.builtin ? '' : ' · your category'}</p></div>
+        <div><div>${cats.map((c, i) => { const n = S.activities.filter(a => a.category === c.id).length; return `<div class="cat-row"><span class="cat-badge sm" data-hue="${hueOf(c.id)}">${icon(c.icon)}</span><div class="grow"><p class="nm">${esc(c.name)}</p><p class="sub">${plural(n, 'activity', 'activities')}${c.builtin ? '' : ' · your category'}</p></div>
           <button type="button" class="icon-btn" data-action="cat-move" data-id="${c.id}" data-v="-1" aria-label="Move ${esc(c.name)} up" ${i === 0 ? 'disabled' : ''}>${icon('arrowUp')}</button><button type="button" class="icon-btn" data-action="cat-move" data-id="${c.id}" data-v="1" aria-label="Move ${esc(c.name)} down" ${i === cats.length - 1 ? 'disabled' : ''}>${icon('arrowDown')}</button>
           <button type="button" class="icon-btn" data-action="edit-category" data-id="${c.id}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-category" data-id="${c.id}" aria-label="Delete ${esc(c.name)}" ${cats.length <= 1 ? 'disabled' : ''}>${icon('trash')}</button></div>`; }).join('')}</div>
           <div class="row-wrap" style="margin-top:12px"><button type="button" class="btn btn-secondary" data-action="new-category">${icon('plus')}Add category</button>${categoriesChanged() ? `<button type="button" class="btn btn-ghost" data-action="restore-categories">Restore the original sections</button>` : ''}</div></div></section>
